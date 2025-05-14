@@ -68,17 +68,19 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     
     # Create inline keyboard for channel links
     keyboard = InlineKeyboardMarkup([
-        [InlineKeyboardButton("Join Public Channel", url=f"https://t.me/{PUBLIC_CHANNEL_USERNAME}")],
+        [InlineKeyboardButton("💵JOIN THE GREAT ESCAPE HERE💵", url=f"https://t.me/{PUBLIC_CHANNEL_USERNAME}")],
     ])
     
     # referral_link = f"https://t.me/{PUBLIC_CHANNEL_USERNAME}?start={user_data['referral_code']}"
     
     await update.message.reply_text(
         f"Welcome {user.username or user.first_name} to our Referral Program!\n\n"
+        f"Use your unique link and earn rewards for helping your network learn how to copy trade for FREE!\n\n"
         f"Your unique referral link is:\n<code>{referral_link}</code>\n\n"
         f"Share this link with friends. When they join our VIP channel, "
         f"you'll earn rewards!\n\n"
-        f"Use /myreferrals to see your referral statistics.",
+        f"Use /myreferrals to see your referral statistics.\n\n"
+        f"Press the button below to join The Great Escape for free!",
         parse_mode = "HTML",
         reply_markup = keyboard
     )
