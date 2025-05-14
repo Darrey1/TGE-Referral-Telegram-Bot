@@ -75,12 +75,12 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     
     await update.message.reply_text(
         f"Welcome {user.username or user.first_name} to our Referral Program!\n\n"
-        f"Use your unique link and earn rewards for helping your network learn how to copy trade for FREE!\n\n"
+        f"<b>Use your unique link and earn rewards for helping your network learn how to copy trade for FREE!</b>\n\n"
         f"Your unique referral link is:\n<code>{referral_link}</code>\n\n"
         f"Share this link with friends. When they join our VIP channel, "
         f"you'll earn rewards!\n\n"
         f"Use /myreferrals to see your referral statistics.\n\n"
-        f"Press the button below to join The Great Escape for free!",
+        f"<b>Press the button below to join The Great Escape for free!</b>",
         parse_mode = "HTML",
         reply_markup = keyboard
     )
