@@ -7,5 +7,14 @@ PUBLIC_CHANNEL_ID =-1002045889043
 VIP_CHANNEL_ID =-1001699598048
 ADMIN_USER_ID = 6416123428
 BOT_TOKEN = "7956036798:AAFJ2O0U7wp6yxMqcO65Qq5SLmleJEV9_3c"
-# DATABASE_URL = "mysql+aiomysql://root:darrey327739@127.0.0.1:3306/TGEReferralBot"
+# # DATABASE_URL = "mysql+aiomysql://root:darrey327739@127.0.0.1:3306/TGEReferralBot"
 DATABASE_URL = "mysql://root:fgPtHAamMcYrKVScuIJpmVqsKkojkqeZ@gondola.proxy.rlwy.net:57121/railway"
+
+
+# PUBLIC_CHANNEL_USERNAME = "hietedkfines"
+# PUBLIC_CHANNEL_ID =-1002537735443
+# VIP_CHANNEL_ID =-1002423850367
+# ADMIN_USER_ID = 6416123428
+# BOT_TOKEN = "8099863277:AAEHdI1uezRwSmxZFAB5cS-yxhFwNLWNq-c"
+# DATABASE_URL = "mysql+aiomysql://root:darrey327739@127.0.0.1:3306/TGEReferralBot"
+# DATABASE_URL = "mysql://root:fgPtHAamMcYrKVScuIJpmVqsKkojkqeZ@gondola.proxy.rlwy.net:57121/railway"

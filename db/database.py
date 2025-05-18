@@ -7,7 +7,7 @@ from constants import (
 )
 
 # Constants (replace with your own values or environment variables)
-NOTIFICATION_THRESHOLD = 5
+NOTIFICATION_THRESHOLD = 1
 
 # Initialize database connection
 database = Database(DATABASE_URL)
@@ -51,8 +51,172 @@ async def initialize_database():
     await database.connect()
     await database.execute(query_create_users)
     await database.execute(query_create_referrals)
+    await ensure_columns_exist()
     await database.disconnect()
     logger.info("Database initialized successfully")
+    
+    
+
+async def ensure_columns_exist():
+    # Check if the columns already exist
+    check_query = """
+        SELECT COLUMN_NAME
+        FROM INFORMATION_SCHEMA.COLUMNS
+        WHERE TABLE_NAME = 'referrals' AND TABLE_SCHEMA = DATABASE()
+    """
+    columns = await database.fetch_all(check_query)
+    column_names = {row["COLUMN_NAME"] for row in columns}
+
+    alter_queries = []
+
+    # if "referral_date" not in column_names:
+    #     alter_queries.append("ADD COLUMN referral_date DATE NOT NULL DEFAULT CURRENT_DATE")
+
+    if "paid_status" not in column_names:
+        alter_queries.append("ADD COLUMN paid_status ENUM('unpaid', 'paid') DEFAULT 'unpaid'")
+
+    if alter_queries:
+        alter_statement = f"ALTER TABLE referrals {', '.join(alter_queries)}"
+        await database.execute(alter_statement)
+        print("✅ Columns added.")
+    else:
+        print("✅ Columns already exist. Nothing to do.")
+        
+   
+
+
+async def mark_as_paid(update, 
+                       user_id,
+                       username,
+                       first_day_prev_month, 
+                       last_day_prev_month 
+                       ):
+    try:
+        await database.connect()
+        user_query = """
+            SELECT referral_code FROM users
+            WHERE user_id = :user_id OR username = :username
+        """
+        user_result = await database.fetch_one(query=user_query, values={"user_id": user_id, "username":username})
+
+        if not user_result:
+            await update.message.reply_text("⚠️ User not found.")
+            return False
+
+        referral_code = user_result["referral_code"]
+        
+        # Count rows before update
+        count_query = """
+            SELECT COUNT(*) FROM referrals
+            WHERE referrer_code = :referral_code
+            AND paid_status != 'paid'
+            AND vip_join_timestamp IS NOT NULL
+            AND vip_join_timestamp >= :start_date
+        """
+        count_result = await database.fetch_one(
+            query=count_query,
+            values={
+                "referral_code": referral_code,
+                "start_date": first_day_prev_month
+            }
+        )
+        affected_rows = count_result[0] if count_result else 0
+
+        if affected_rows == 0:
+            await update.message.reply_text(f"✅ No new referrals to mark as paid for @{username or user_id}.")
+            await database.disconnect()
+            return False
+
+        # Update only those referrals that are within the previous month
+        update_query = """
+            UPDATE referrals
+            SET paid_status = 'paid'
+            WHERE referrer_code = :referral_code
+            AND paid_status != 'paid'
+            AND vip_join_timestamp IS NOT NULL
+            AND vip_join_timestamp BETWEEN :start_date AND :end_date
+        """
+        
+        await database.execute(
+            query=update_query,
+            values={
+                "referral_code": referral_code,
+                "start_date": first_day_prev_month,
+                "end_date": last_day_prev_month
+            }
+        )
+        
+        # update_query = """
+        #     UPDATE referrals
+        #     SET paid_status = 'paid'
+        #     WHERE referrer_code = :referral_code
+        #     AND paid_status != 'paid'
+        #     AND vip_join_timestamp IS NOT NULL
+        #     AND vip_join_timestamp >= :start_date
+        # """
+
+        # await database.execute(
+        #     query=update_query,
+        #     values={
+        #         "referral_code": referral_code,
+        #         "start_date": first_day_prev_month
+        #     }
+        # )
+        
+        await database.disconnect()
+        return True
+    except Exception as e:
+        print(str(e))
+        await database.disconnect()
+        await update.message.reply_text("⚠️ Failed to update the user record.")
+        return False
+        
+    
+    
+    
+async def unpaid_user_status(first_day_prev_month,last_day_prev_month):
+    await database.connect()
+    pay_status = "unpaid"
+    query = """
+        SELECT 
+            r.referrer_code,
+            u.username,
+            COUNT(*) AS total_referrals,
+            GROUP_CONCAT(r.referred_user_id) AS referred_users
+        FROM referrals r
+        JOIN users u ON u.referral_code = r.referrer_code
+        WHERE DATE(r.created_at) BETWEEN :start AND :end
+          AND r.vip_join_timestamp IS NOT NULL
+           AND r.paid_status = :unpaid
+        GROUP BY r.referrer_code
+        HAVING total_referrals >= 1
+    """
+    rows = await database.fetch_all(query, values={
+        "start": first_day_prev_month,
+        "end": last_day_prev_month,
+         "unpaid": pay_status
+    })
+    # query = """
+    #     SELECT 
+    #         r.referrer_code,
+    #         u.username,
+    #         COUNT(*) AS total_referrals,
+    #         GROUP_CONCAT(r.referred_user_id) AS referred_users
+    #     FROM referrals r
+    #     JOIN users u ON u.referral_code = r.referrer_code
+    #     WHERE r.vip_join_timestamp IS NOT NULL
+    #     AND r.paid_status = :unpaid
+    #     AND DATE(r.created_at) >= :start
+    #     GROUP BY r.referrer_code
+    #     HAVING total_referrals >= 1
+
+    # """
+    # rows = await database.fetch_all(query, values={
+    #     "start": first_day_prev_month,
+    #     "unpaid": pay_status
+    # })
+    await database.disconnect()
+    return rows
 
 
 async def get_or_create_user(user_id, username=None, first_name=None, last_name=None, referred_by=None):
@@ -162,11 +326,11 @@ async def check_notification_threshold(user_id):
     successful_count = result["successful_count"]
     should_notify = successful_count >= NOTIFICATION_THRESHOLD
 
-    if should_notify:
-        await database.execute("""
-            UPDATE referrals SET notification_sent = TRUE
-            WHERE referrer_code = :referral_code AND vip_join_timestamp IS NOT NULL AND notification_sent = FALSE
-        """, {"referral_code": referral_code})
+    # if should_notify:
+    #     await database.execute("""
+    #         UPDATE referrals SET notification_sent = TRUE
+    #         WHERE referrer_code = :referral_code AND vip_join_timestamp IS NOT NULL AND notification_sent = FALSE
+    #     """, {"referral_code": referral_code})
 
     await database.disconnect()
     return should_notify, successful_count
