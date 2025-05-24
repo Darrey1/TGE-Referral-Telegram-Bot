@@ -5,8 +5,8 @@ PUBLIC_CHANNEL_ID =-1002523399981
 VIP_CHANNEL_ID =-1002512712981
 ADMIN_USER_ID = 6416123428
 BOT_TOKEN = "8093662695:AAGPW0jEiIlla6EGAzHdgjmUVmv9PBqL7Hs"
-DATABASE_URL = "mysql+aiomysql://root:darrey327739@127.0.0.1:3306/TGEReferralBot"
-# DATABASE_URL = "mysql://root:ypvQCpAIBumFGegASXVvYFoMDlLejlnl@yamabiko.proxy.rlwy.net:43241/railway"
+# DATABASE_URL = "mysql+aiomysql://root:darrey327739@127.0.0.1:3306/TGEReferralBot"
+DATABASE_URL = "mysql://root:ypvQCpAIBumFGegASXVvYFoMDlLejlnl@yamabiko.proxy.rlwy.net:43241/railway"
 
 
 
