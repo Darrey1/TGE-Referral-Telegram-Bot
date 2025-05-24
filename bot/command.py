@@ -83,8 +83,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         f"Share this link with friends. When they join our VIP channel, "
         f"you'll earn rewards!\n\n"
         f"Use /myreferrals to see your referral statistics.\n\n"
-        f"<b>Press the button below to join The Great Escape for free!👇</b>\n"
-        f'<a href="https://t.me/+dQKNFSQcgLs0MDhk">PRESS HERE AND JOIN THE GREAT ESCAPE FOR FREE!</a>',
+        f"<b>Press the button below to join Done For Your Trading for free!👇</b>\n"
+        f'<a href="https://t.me/+Aj6nS2jl-ug2YmFk">PRESS HERE AND JOIN DONE FOR YOU TRADING FOR FREE!</a>',
         parse_mode = "HTML"
     )
     
