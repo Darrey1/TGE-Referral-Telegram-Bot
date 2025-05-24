@@ -71,69 +71,23 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     
     # Create inline keyboard for channel links
     keyboard = InlineKeyboardMarkup([
-        [InlineKeyboardButton("💵JOIN THE GREAT ESCAPE HERE💵", url=f"https://t.me/{PUBLIC_CHANNEL_USERNAME}")],
+        [InlineKeyboardButton("🤖JOIN DONE FOR YOU TRADING HERE🤖", url=f"https://t.me/{PUBLIC_CHANNEL_USERNAME}")],
     ])
     
     # referral_link = f"https://t.me/{PUBLIC_CHANNEL_USERNAME}?start={user_data['referral_code']}"
     
     await update.message.reply_text(
         f"Welcome {user.username or user.first_name} to our Referral Program!\n\n"
-        f"<b>Use your unique link and earn rewards for helping your network learn how to copy trade for FREE!</b>\n\n"
+        f"<b>Use your unique link and earn rewards for helping your network learn how to automate their trading for FREE!</b>\n\n"
         f"Your unique referral link is:\n<code>{referral_link}</code>\n\n"
         f"Share this link with friends. When they join our VIP channel, "
         f"you'll earn rewards!\n\n"
         f"Use /myreferrals to see your referral statistics.\n\n"
-        f"<b>Press the button below to join The Great Escape for free!</b>",
-        parse_mode = "HTML",
-        reply_markup = keyboard
+        f"<b>Press the button below to join The Great Escape for free!👇</b>\n"
+        f'<a href="https://t.me/+dQKNFSQcgLs0MDhk">PRESS HERE AND JOIN THE GREAT ESCAPE FOR FREE!</a>',
+        parse_mode = "HTML"
     )
     
-    
-
-# async def my_referrals(update: Update, context: ContextTypes.DEFAULT_TYPE):
-#     user = update.effective_user
-#     referrals = await get_user_referrals(user.id)
-    
-#     # Count successful referrals (joined VIP)
-#     successful_referrals = sum(1 for r in referrals if r['vip_join_timestamp'])
-#     pending_referrals = len(referrals) - successful_referrals
-    
-#     if not referrals:
-#         await update.message.reply_text(
-#             "You haven't referred anyone yet. Use /start to get your referral link!"
-#         )
-#         return
-
-#     response = f"🎯 Your Referral Stats:\n\n"
-#     response += f"Total Referrals: {len(referrals)}\n"
-#     response += f"Successful Referrals: {successful_referrals}\n"
-#     response += f"Pending Referrals: {pending_referrals}\n\n"
-    
-#     if successful_referrals > 0:
-#         response += "🏆 Successful Referrals:\n"
-#         for r in referrals:
-#             if r['vip_join_timestamp']:
-#                 username = r['username'] or f"{r['first_name']} {r['last_name'] or ''}"
-#                 join_date = r['vip_join_timestamp'].strftime("%Y-%m-%d")
-#                 response += f"- {username} (joined VIP on {join_date})\n"
-    
-#     if pending_referrals > 0:
-#         response += "\n⏳ Pending Referrals:\n"
-#         for r in referrals:
-#             if not r['vip_join_timestamp'] and not r['public_join_timestamp']:
-#                 username = r['username'] or f"{r['first_name']} {r['last_name'] or ''}"
-#                 response += f"- {username} (did not join public and VIP yet)\n"
-                
-#             elif not r['vip_join_timestamp']:
-#                 username = r['username'] or f"{r['first_name']} {r['last_name'] or ''}"
-#                 response += f"- {username} (joined public but not VIP yet)\n"
-    
-#     # Show referral link again
-#     user_data = await get_or_create_user(user.id)
-#     referral_link = f"https://t.me/{context.bot.username}?start={user_data['referral_code']}"
-#     response += f"\nYour referral link:\n<code>{referral_link}</code>"
-    
-#     await update.message.reply_text(response, parse_mode="HTML")
     
 
 
