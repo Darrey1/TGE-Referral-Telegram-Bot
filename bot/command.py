@@ -520,6 +520,10 @@ async def channel_member_updated(update: Update, context: ContextTypes.DEFAULT_T
 async def send_excel(update: Update, context: ContextTypes.DEFAULT_TYPE):
     try:
         user_id = update.effective_user.id
+        if user_id != ADMIN_USER_ID:
+            await update.message.reply_text("❌ This command is for admins only.")
+            return
+        
         file_path = await export_users_to_excel()
         await context.bot.send_document(chat_id=user_id, document=open(file_path, "rb"))
     except Exception as e:
