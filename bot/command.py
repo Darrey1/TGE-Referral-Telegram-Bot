@@ -75,7 +75,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     ])
     
     # referral_link = f"https://t.me/{PUBLIC_CHANNEL_USERNAME}?start={user_data['referral_code']}"
-    
+    print("user pressing the start command")
     await update.message.reply_text(
         f"Welcome {user.username or user.first_name} to our Referral Program!\n\n"
         f"<b>Use your unique link and help your network learn how to trade for FREE!</b>\n\n"
