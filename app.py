@@ -30,7 +30,8 @@ from bot.command import (
     channel_member_updated,
     mark_paid,
     pending_summary,
-    check_referral
+    check_referral,
+    send_excel
     
 )
 
@@ -46,7 +47,6 @@ from constants import (
     BOT_TOKEN,
     ADMIN_USER_ID
 )
-
 
 dubai_time = ZoneInfo("Asia/Dubai") 
 
@@ -94,6 +94,7 @@ def main():
     application.add_handler(CommandHandler("mark_paid", mark_paid))
     application.add_handler(CommandHandler("pending_summary", pending_summary))
     application.add_handler(CommandHandler("check_referral", check_referral))
+    application.add_handler(CommandHandler("export_users", send_excel))
     
     # Add channel member update handler
     application.add_handler(ChatMemberHandler(channel_member_updated, ChatMemberHandler.CHAT_MEMBER))

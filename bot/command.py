@@ -23,7 +23,8 @@ from db.database import (
     update_join_status,
     get_referrer_user_id,
     mark_as_paid,
-    database
+    database,
+    export_users_to_excel
 )
 
 from constants import (
@@ -514,5 +515,13 @@ async def channel_member_updated(update: Update, context: ContextTypes.DEFAULT_T
                         logger.error(f"Failed to send threshold notification: {e}")
                         
                         
-    
+
+
+async def send_excel(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    try:
+        user_id = update.effective_user.id
+        file_path = await export_users_to_excel()
+        await context.bot.send_document(chat_id=user_id, document=open(file_path, "rb"))
+    except Exception as e:
+        await update.message.reply_text(f"An error occurred: {e}")
     

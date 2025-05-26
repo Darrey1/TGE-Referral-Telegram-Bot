@@ -1,5 +1,6 @@
 import logging
 import uuid
+import pandas as pd
 from databases import Database
 from datetime import datetime
 from constants import (
@@ -408,3 +409,21 @@ async def get_referrer_user_id(user_id: int):
     row = await database.fetch_one(query=query, values={"user_id": user_id})
     await database.disconnect()
     return row["user_id"] if row else None
+
+
+
+async def export_users_to_excel():
+    await database.connect()
+
+    query = "SELECT * FROM users"
+    rows = await database.fetch_all(query=query)
+    columns = rows[0].keys() if rows else []
+    data = [dict(row) for row in rows]
+
+    await database.disconnect()
+
+    df = pd.DataFrame(data, columns=columns)
+    file_path = "users_data.xlsx"
+    df.to_excel(file_path, index=False)
+
+    return file_path
