@@ -82,10 +82,11 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         f"<b>Use your unique link and help your network learn how to trade for FREE!</b>\n\n"
         f"Your unique referral link is:\n<code>{referral_link}</code>\n\n"
         f"Share this link with friends and help them learn how to trade!\n\n"
-        f"<b>Press the button below to join The Great Escape for free!👇</b>\n"
-        f'<a href="https://t.me/+dQKNFSQcgLs0MDhk">PRESS HERE AND JOIN THE GREAT ESCAPE FOR FREE!</a>',
+        f"<b>Press the button below to join Done For Your Trading for free!👇</b>\n"
+        f'<a href="https://t.me/{PUBLIC_CHANNEL_USERNAME}">PRESS HERE AND JOIN DONE FOR YOU TRADING FOR FREE!</a>',
         parse_mode = "HTML"
     )
+    
     
     
 
